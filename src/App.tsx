@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/layout'
 import { FrameSequence } from '@/components/FrameSequence'
@@ -21,11 +23,25 @@ function Background() {
   )
 }
 
-function App() {
-  useReveal()
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
 
+function RevealOnRoute() {
+  const { pathname } = useLocation()
+  useReveal([pathname])
+  return null
+}
+
+function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+      <RevealOnRoute />
       <div className="min-h-screen flex flex-col relative selection:bg-orange-600/30">
         <Background />
         <Navbar />

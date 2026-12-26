@@ -3,6 +3,7 @@
 // backgrounds, capability rows, tools strip, process timeline, FAQ accordion.
 
 import React from 'react'
+import { Link as RLLink } from 'react-router-dom'
 import { heading, subheading } from '@/components/ui'
 import { Code2, Palette, MessageCircle, Code, Play, Link } from 'lucide-react'
 interface CapabilitiesProps {
@@ -145,18 +146,18 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ id }) => {
           video.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
-          <a
-            href="/contact"
+          <RLLink
+            to="/contact"
             className="btn-touch inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white"
           >
             Start a Project
-          </a>
-          <a
-            href="/projects"
+          </RLLink>
+          <RLLink
+            to="/projects"
             className="btn-touch inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-bold text-white transition-colors hover:text-orange-400 hover:border-orange-500"
           >
             View Projects
-          </a>
+          </RLLink>
         </div>
       </div>
 
@@ -221,12 +222,12 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ id }) => {
               {cap.relatedProjectId && (
                 <div className="mt-6 pt-6 border-t border-white/5 flex items-center gap-3">
                   <Link size={16} className="text-gray-400" />
-                  <a
-                    href={`/projects#${cap.relatedProjectId}`}
+                  <RLLink
+                    to={`/projects#${cap.relatedProjectId}`}
                     className="text-sm font-medium text-orange-500 hover:text-orange-400 transition-colors"
                   >
                     View related project
-                  </a>
+                  </RLLink>
                 </div>
               )}
             </div>

@@ -2,6 +2,7 @@
 // Footer only — Navbar and frame-sequence background are rendered per page.
 
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { siteConfig, isPlaceholder, socialIsConfigured } from '@/data/siteConfig'
 import { container } from '@/components/ui'
 import { Mail, Phone, Github, Linkedin, X, Youtube } from 'lucide-react'
@@ -29,30 +30,30 @@ export const Footer = () => {
           <div className="flex flex-col gap-4">
             <p className="font-medium text-white uppercase text-xs tracking-widest">Pages</p>
             <nav className="flex flex-col gap-2">
-              <a
-                href="/"
+              <Link
+                to="/"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 Home
-              </a>
-              <a
-                href="/projects"
+              </Link>
+              <Link
+                to="/projects"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 Projects
-              </a>
-              <a
-                href="/capabilities"
+              </Link>
+              <Link
+                to="/capabilities"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 Capabilities
-              </a>
-              <a
-                href="/contact"
+              </Link>
+              <Link
+                to="/contact"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 Contact
-              </a>
+              </Link>
             </nav>
           </div>
 

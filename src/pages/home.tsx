@@ -3,6 +3,7 @@
 // Plus Jakarta Sans typography, orange-red accents, narrow side margins,
 // light dark overlay, no blur/glass panels.
 
+import { Link } from 'react-router-dom'
 import { FrameSequence } from '@/components/FrameSequence'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/layout'
@@ -67,8 +68,8 @@ export const Home = () => {
             <p className="text-[18px] text-gray-300 max-w-lg leading-relaxed mb-8">
               Web Developer
             </p>
-            <a
-              href="/contact"
+            <Link
+              to="/contact"
               className="btn-touch inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
             >
               Get in touch
@@ -86,7 +87,7 @@ export const Home = () => {
               >
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
-            </a>
+            </Link>
           </div>
 
           <div className="lg:w-1/2 flex flex-col items-start lg:items-end text-left lg:text-right z-10 relative mb-12 lg:mb-0 w-full">
@@ -99,11 +100,11 @@ export const Home = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-[14px]">
+            <div className="grid grid-cols-2 gap-[10px] lg:gap-[12px] lg:w-[330px]">
               {statItems.map((item) => (
-                <div key={item.num} className="w-[146px] h-[56px] border border-white/10 rounded-md flex flex-col items-start justify-center px-3 py-2 text-left lg:text-left">
-                  <span className="block text-[10px] font-bold text-orange-500 leading-none">{item.num}</span>
-                  <span className="block text-[11px] text-gray-400 leading-tight">{item.label}</span>
+                <div key={item.num} className="min-h-[68px] border border-white/25 bg-black/30 rounded-lg flex flex-col items-start justify-center px-3 py-2 text-left">
+                  <span className="block text-[13px] font-bold text-orange-500 leading-none">{item.num}</span>
+                  <span className="block text-[13px] text-[#bdb5b1] leading-[1.35]">{item.label}</span>
                 </div>
               ))}
             </div>

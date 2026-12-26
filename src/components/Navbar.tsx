@@ -1,25 +1,26 @@
 // src/components/Navbar.tsx
 // Logo left; Home, Projects, Capabilities, Contact centered;
 // white "Get in touch" pill with an orange arrow on the right.
-// Links open separate pages.
+// Links use client-side navigation via react-router-dom Link/NavLink.
 // Mobile: hamburger/X menu portal-rendered into document.body, visible
 // from any scroll position, with body-scroll lock.
 
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { siteConfig, isPlaceholder } from '@/data/siteConfig'
 
 interface NavItem {
-  href: string
+  to: string
   label: string
 }
 
 const navItems: NavItem[] = [
-  { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/capabilities', label: 'Capabilities' },
-  { href: '/contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/capabilities', label: 'Capabilities' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export const Navbar = () => {
@@ -84,6 +85,10 @@ export const Navbar = () => {
     }
   }
 
+  const closeMenu = () => {
+    if (menuOpen) setMenuOpen(false)
+  }
+
   // Close on Escape
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -103,14 +108,21 @@ export const Navbar = () => {
     >
       <div className="pointer-events-auto flex flex-col gap-4 text-center w-full">
         {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            onClick={() => setMenuOpen(false)}
-            className="px-6 py-4 text-xl font-bold uppercase tracking-widest text-white hover:text-orange-500 transition-colors w-full text-center border-b border-white/10 pb-4 last:border-0"
+          <NavLink
+            key={item.to}
+            to={item.to}
+            onClick={closeMenu}
+            end={item.to === '/'}
+            className={({ isActive }) =>
+              `px-6 py-4 text-xl font-bold uppercase tracking-widest transition-colors w-full text-center border-b border-white/10 pb-4 last:border-0 ${
+                isActive
+                  ? 'text-orange-500 bg-white/5'
+                  : 'text-gray-400 hover:text-white'
+              }`
+            }
           >
             {item.label}
-          </a>
+          </NavLink>
         ))}
       </div>
       <div className="pointer-events-auto mt-auto flex gap-4 justify-center">
@@ -122,13 +134,13 @@ export const Navbar = () => {
             Email
           </a>
         )}
-        <a
-          href="/contact"
-          onClick={() => setMenuOpen(false)}
+        <Link
+          to="/contact"
+          onClick={closeMenu}
           className="px-6 py-3 rounded-full bg-white text-black font-bold text-sm hover:bg-orange-600 hover:text-white transition-colors"
         >
           Get in touch
-        </a>
+        </Link>
       </div>
     </div>
   )
@@ -147,8 +159,8 @@ export const Navbar = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Logo left — animated MA <-> MOALTech */}
-            <a
-              href="/"
+            <Link
+              to="/"
               className="logo-link flex items-center gap-2"
               aria-label="MOALTech home"
               onMouseEnter={() => setFrozen(true)}
@@ -174,22 +186,25 @@ export const Navbar = () => {
                   </span>
                 </div>
               </div>
-            </a>
+            </Link>
 
             {/* Desktop nav centered */}
             <div className="hidden lg:flex items-center gap-10 text-sm font-medium uppercase tracking-wider">
               {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`relative px-3 py-2 rounded-md transition-colors ${
-                    window.location.pathname === item.href
-                      ? 'text-white bg-white/10'
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
-                  }`}
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    `relative px-3 py-2 rounded-md transition-colors ${
+                      isActive
+                        ? 'text-white bg-white/10'
+                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                    }`
+                  }
                 >
                   {item.label}
-                </a>
+                </NavLink>
               ))}
             </div>
 
@@ -218,8 +233,8 @@ export const Navbar = () => {
                   </svg>
                 </a>
               )}
-              <a
-                href="/contact"
+              <Link
+                to="/contact"
                 className="relative inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
               >
                 Get in touch
@@ -237,7 +252,7 @@ export const Navbar = () => {
                 >
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
-              </a>
+              </Link>
             </div>
 
             {/* Mobile hamburger — single button showing either Menu or X, never both */}

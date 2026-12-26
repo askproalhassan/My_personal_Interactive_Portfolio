@@ -12,7 +12,35 @@ interface FrameSequenceProps {
   className?: string
 }
 
-const EASE = 0.1 // smoothing: higher follows the scroll faster
+const EASE = 0.12 // smoothing: lerp towards scroll target
+const SCROLL_SPEED = 1.4 // frames advance 1.4x per scroll unit
+
+// Cache loaded frames across page navigations so returning to Home
+// doesn't reload or flash.
+const frameCache = new Map<string, HTMLImageElement>()
+
+const loadFrame = (
+  frameDir: string,
+  framePrefix: string,
+  i: number,
+  frameExt: string,
+): Promise<HTMLImageElement> => {
+  const key = `${frameDir}${framePrefix}${String(i + 1).padStart(4, '0')}${frameExt}`
+  const cached = frameCache.get(key)
+  if (cached) return Promise.resolve(cached)
+
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => {
+      frameCache.set(key, img)
+      resolve(img)
+    }
+    img.onerror = () => {
+      resolve(img as HTMLImageElement)
+    }
+    img.src = key
+  })
+}
 
 export const FrameSequence = ({
   totalFrames = 96,
@@ -30,19 +58,44 @@ export const FrameSequence = ({
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-    // Start loading every frame
-    const images = Array.from({ length: totalFrames }, (_, i) => {
-      const img = new Image()
-      img.src = `${frameDir}${framePrefix}${String(i + 1).padStart(4, '0')}${frameExt}`
-      return img
-    })
+    // Preload every frame as soon as it loads (cached across navigations)
+    const images: HTMLImageElement[] = []
+    const loadPromises: Promise<void>[] = []
+
+    for (let i = 0; i < totalFrames; i++) {
+      const p = loadFrame(frameDir, framePrefix, i, frameExt).then((img) => {
+        images[i] = img
+      })
+      loadPromises.push(p)
+    }
+
+    let width = 0
+    let height = 0
+    let dpr = 0
+
+    // Resize canvas once on mount and on window resize — never per scroll frame
+    const resizeCanvas = () => {
+      if (!canvas) return
+      const newDpr = window.devicePixelRatio || 1
+      const newWidth = Math.round(canvas.clientWidth * newDpr)
+      const newHeight = Math.round(canvas.clientHeight * newDpr)
+      if (newWidth > 0 && newHeight > 0 && (newWidth !== width || newHeight !== height || newDpr !== dpr)) {
+        width = newWidth
+        height = newHeight
+        dpr = newDpr
+        canvas.width = width
+        canvas.height = height
+      }
+    }
 
     // Which frame the current scroll position asks for
     const targetFrame = () => {
       if (motion.matches) return Math.floor(totalFrames / 2)
       const max = document.documentElement.scrollHeight - window.innerHeight
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
-      return progress * (totalFrames - 1)
+      // 1.4x speed: animation completes before bottom, then holds on last frame
+      const scaledProgress = Math.min(1, progress * SCROLL_SPEED)
+      return scaledProgress * (totalFrames - 1)
     }
 
     let current = targetFrame()
@@ -53,14 +106,17 @@ export const FrameSequence = ({
       const target = targetFrame()
       current = motion.matches ? target : current + (target - current) * EASE
 
+      resizeCanvas()
+      if (width === 0 || height === 0) {
+        raf = requestAnimationFrame(tick)
+        return
+      }
+
       const index = Math.round(current)
       const img = images[index]
-      const dpr = window.devicePixelRatio || 1
-      const width = Math.round(canvas.clientWidth * dpr)
-      const height = Math.round(canvas.clientHeight * dpr)
-      const key = `${index}-${width}x${height}`
 
       // Redraw only when the frame or screen size changes
+      const key = `${index}-${width}x${height}`
       if (key !== lastDrawn && img?.complete && img.naturalWidth) {
         canvas.width = width
         canvas.height = height
@@ -75,9 +131,15 @@ export const FrameSequence = ({
       raf = requestAnimationFrame(tick)
     }
 
+    resizeCanvas()
     tick()
 
-    return () => cancelAnimationFrame(raf)
+    window.addEventListener('resize', resizeCanvas)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', resizeCanvas)
+    }
   }, [totalFrames, frameDir, framePrefix, frameExt])
 
   return (
