@@ -58,18 +58,18 @@ export const Home = () => {
         {/* Hero */}
         <section className="relative min-h-screen flex flex-col lg:flex-row items-center justify-between px-4 sm:px-6 lg:px-8 pt-20">
           <div className="lg:w-1/2 mb-12 lg:mb-0 pr-8">
-            <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-orange-500">
+            <span className="inline-block mb-3 text-[11px] font-bold uppercase tracking-widest text-orange-500">
               Hey, I'm
             </span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-tight mb-6">
-              Mohammed Alhassan
+            <h1 className="text-[80px] font-extrabold text-white leading-[1.08] mb-6 max-w-[510px]">
+              Mohammed<br />Alhassan
             </h1>
-            <p className="text-lg md:text-xl text-gray-300 max-w-lg leading-relaxed mb-8">
+            <p className="text-[18px] text-gray-300 max-w-lg leading-relaxed mb-8">
               Web Developer
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
             >
               Get in touch
               <svg
@@ -91,19 +91,19 @@ export const Home = () => {
 
           <div className="lg:w-1/2 flex flex-col items-end text-right">
             <div className="mb-6">
-              <span className="inline-block mb-2 text-xs font-bold uppercase tracking-widest text-orange-500">
+              <span className="inline-block mb-2 text-[11px] font-bold uppercase tracking-widest text-orange-500">
                 Philosophy
               </span>
-              <p className="text-2xl md:text-3xl font-bold text-white leading-tight">
+              <p className="text-[26px] font-bold text-white leading-tight">
                 Great websites should feel effortless.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-[14px]">
               {statItems.map((item) => (
-                <div key={item.num} className="border border-white/10 px-4 py-3 rounded-md text-left">
-                  <span className="block text-sm font-bold text-orange-500">{item.num}</span>
-                  <span className="block text-xs text-gray-400">{item.label}</span>
+                <div key={item.num} className="w-[146px] h-[56px] border border-white/10 rounded-md flex flex-col items-start justify-center px-3 py-2 text-left">
+                  <span className="block text-[10px] font-bold text-orange-500 leading-none">{item.num}</span>
+                  <span className="block text-[11px] text-gray-400 leading-tight">{item.label}</span>
                 </div>
               ))}
             </div>
