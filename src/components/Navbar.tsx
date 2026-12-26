@@ -5,7 +5,7 @@
 // Mobile: hamburger/X menu portal-rendered into document.body, visible
 // from any scroll position, with body-scroll lock.
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Menu, X } from 'lucide-react'
 import { siteConfig, isPlaceholder } from '@/data/siteConfig'
@@ -25,12 +25,53 @@ const navItems: NavItem[] = [
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const [frozen, setFrozen] = useState(false) // true on hover/focus
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const reducedMotion = useRef<boolean>(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Detect reduced motion once
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    reducedMotion.current = mq.matches
+    const h = () => { reducedMotion.current = mq.matches }
+    mq.addEventListener('change', h)
+    return () => mq.removeEventListener('change', h)
+  }, [])
+
+  const clearTimer = () => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
+  }
+
+  // Auto-play loop: expand (1.6s CSS) → hold 3s → collapse (1.6s CSS) → rest 2.8s = 9.0s
+  // Resumes after hover/focus. Cleared on unmount so no stacking across page changes.
+  const startCycle = () => {
+    clearTimer()
+    if (reducedMotion.current || frozen) return
+    setExpanded(true)
+    timerRef.current = setTimeout(() => {
+      if (frozen || reducedMotion.current) return
+      setExpanded(false)
+      timerRef.current = setTimeout(() => {
+        if (frozen || reducedMotion.current) return
+        startCycle()
+      }, 4400) // 1.6s CSS collapse + 2.8s rest
+    }, 4600) // 1.6s CSS expand + 3s hold
+  }
+
+  useEffect(() => {
+    startCycle()
+    return () => clearTimer()
+  }, [frozen])
 
   // Lock body scroll while the menu is open; restore on close
   const toggleMenu = () => {
@@ -105,14 +146,33 @@ export const Navbar = () => {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
-            {/* Logo left — MA monogram only */}
+            {/* Logo left — animated MA <-> MOALTech */}
             <a
               href="/"
-              className="flex items-center gap-2"
-              aria-label="MOALTech — home"
+              className="logo-link flex items-center gap-2"
+              aria-label="MOALTech home"
+              onMouseEnter={() => setFrozen(true)}
+              onMouseLeave={() => setFrozen(false)}
+              onFocus={() => setFrozen(true)}
+              onBlur={() => setFrozen(false)}
             >
-              <div className="w-9 h-9 rounded-md bg-orange-600 flex items-center justify-center text-white font-bold text-lg tracking-tight">
-                MA
+              <div
+                className={`logo-slot flex items-center justify-center`}
+              >
+                <div
+                  className={`logo-box rounded-md flex items-center justify-center text-white font-bold ${
+                    expanded ? 'expanded' : ''
+                  }`}
+                  role="img"
+                  aria-hidden="true"
+                >
+                  <span className="logo-letters">
+                    M
+                    <span className="logo-letter-o">O</span>
+                    A
+                    <span className="logo-letter-ltech">LTech</span>
+                  </span>
+                </div>
               </div>
             </a>
 

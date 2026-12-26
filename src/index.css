@@ -86,3 +86,139 @@ body {
 canvas {
   display: block;
 }
+
+/* Animated logo: MA <-> MOALTech */
+
+/* Fixed-width slot sized for "MOALTech" so nav links never move */
+.logo-slot {
+  width: 132px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo box grows inside the fixed slot */
+.logo-box {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  max-width: 128px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  transition: width 1.6s cubic-bezier(0.45, 0, 0.55, 1);
+  overflow: hidden;
+  position: relative;
+  background-color: #f97316;
+}
+
+/* Gradient lives on a ::before layer so its opacity fades smoothly */
+.logo-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #f97316, #dc2626, #f59e0b);
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(0.45, 0, 0.55, 1);
+  z-index: 0;
+}
+
+.logo-box.expanded::before {
+  opacity: 1;
+}
+
+.logo-box.expanded {
+  width: 128px;
+}
+
+/* Keep text above the gradient layer */
+.logo-letters {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* M + [O] + A + [LTech]: only bracketed parts collapse */
+.logo-letter-o,
+.logo-letter-ltech {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  transition: max-width 1.6s cubic-bezier(0.45, 0, 0.55, 1), opacity 1.6s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.logo-box.expanded .logo-letter-o {
+  max-width: 1.2em;
+  opacity: 1;
+}
+
+.logo-box.expanded .logo-letter-ltech {
+  max-width: 4em;
+  opacity: 1;
+}
+
+/* Desktop hover/focus expand */
+@media (min-width: 1024px) {
+  .logo-link:hover .logo-box,
+  .logo-link:focus-visible .logo-box {
+    width: 128px;
+  }
+  .logo-link:hover .logo-box::before,
+  .logo-link:focus-visible .logo-box::before {
+    opacity: 1;
+  }
+  .logo-link:hover .logo-letter-o,
+  .logo-link:focus-visible .logo-letter-o {
+    max-width: 1.2em;
+    opacity: 1;
+  }
+  .logo-link:hover .logo-letter-ltech,
+  .logo-link:focus-visible .logo-letter-ltech {
+    max-width: 4em;
+    opacity: 1;
+  }
+}
+
+/* Keep within screen at 360px */
+@media (max-width: 375px) {
+  .logo-slot {
+    width: 124px;
+  }
+  .logo-box.expanded,
+  .logo-link:hover .logo-box,
+  .logo-link:focus-visible .logo-box {
+    width: 120px;
+  }
+}
+
+/* Reduced motion: static MA, no animation */
+@media (prefers-reduced-motion: reduce) {
+  .logo-box,
+  .logo-box.expanded {
+    width: 44px !important;
+    transition: none !important;
+    background: #f97316 !important;
+    animation: none !important;
+  }
+  .logo-box::before {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+  .logo-letter-o,
+  .logo-letter-ltech {
+    max-width: 0 !important;
+    opacity: 0 !important;
+    transition: none !important;
+  }
+}
