@@ -56,12 +56,12 @@ export const Home = () => {
 
       <main className="relative z-20 flex-grow">
         {/* Hero */}
-        <section className="relative min-h-screen flex flex-col lg:flex-row items-center justify-between px-4 sm:px-6 lg:px-8 pt-20">
-          <div className="lg:w-1/2 mb-12 lg:mb-0 pr-8">
+        <section className="relative min-h-[100svh] flex flex-col lg:flex-row items-start lg:items-center px-4 sm:px-6 lg:px-8 pt-24 lg:pt-20 pb-20">
+          <div className="lg:w-1/2 mb-12 lg:mb-0 pr-8 z-10 relative w-full">
             <span className="inline-block mb-3 text-[11px] font-bold uppercase tracking-widest text-orange-500">
               Hey, I'm
             </span>
-            <h1 className="text-[80px] font-extrabold text-white leading-[1.08] mb-6 max-w-[510px]">
+            <h1 className="text-[42px] lg:text-[80px] font-extrabold text-white leading-[1.08] mb-6 max-w-full lg:max-w-[510px]">
               Mohammed<br />Alhassan
             </h1>
             <p className="text-[18px] text-gray-300 max-w-lg leading-relaxed mb-8">
@@ -69,7 +69,7 @@ export const Home = () => {
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
+              className="btn-touch inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
             >
               Get in touch
               <svg
@@ -89,7 +89,7 @@ export const Home = () => {
             </a>
           </div>
 
-          <div className="lg:w-1/2 flex flex-col items-end text-right">
+          <div className="lg:w-1/2 flex flex-col items-start lg:items-end text-left lg:text-right z-10 relative mb-12 lg:mb-0 w-full">
             <div className="mb-6">
               <span className="inline-block mb-2 text-[11px] font-bold uppercase tracking-widest text-orange-500">
                 Philosophy
@@ -101,7 +101,7 @@ export const Home = () => {
 
             <div className="grid grid-cols-2 gap-[14px]">
               {statItems.map((item) => (
-                <div key={item.num} className="w-[146px] h-[56px] border border-white/10 rounded-md flex flex-col items-start justify-center px-3 py-2 text-left">
+                <div key={item.num} className="w-[146px] h-[56px] border border-white/10 rounded-md flex flex-col items-start justify-center px-3 py-2 text-left lg:text-left">
                   <span className="block text-[10px] font-bold text-orange-500 leading-none">{item.num}</span>
                   <span className="block text-[11px] text-gray-400 leading-tight">{item.label}</span>
                 </div>
@@ -111,43 +111,43 @@ export const Home = () => {
         </section>
 
         {/* About */}
-        <section className="border-t border-white/10 py-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-8">About</h2>
-            <p className="text-gray-300 leading-relaxed mb-6">
+        <section className="border-t border-white/10 section-pad">
+          <div className="page-pad max-w-3xl mx-auto">
+            <h2 className="text-fluid-h2 font-extrabold text-white mb-6">About</h2>
+            <p className="text-fluid-body text-gray-300 leading-relaxed mb-6">
               I'm Mohammed Alhassan, founder of MOALTech. I work across front-end
               development, UI/UX design, prompt engineering, AI full-stack web
               development, and AI video making — crafting digital experiences that
               feel effortless.
             </p>
-            <p className="text-gray-300 leading-relaxed">
+            <p className="text-fluid-body text-gray-300 leading-relaxed">
               Every project starts with clean design and ends with code that just works.
             </p>
           </div>
         </section>
 
         {/* Featured Projects */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white/5">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between mb-12">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white">Featured Projects</h2>
+        <section className="bg-white/5 section-pad">
+          <div className="page-pad max-w-7xl mx-auto">
+            <div className="flex flex-col md:flex-row items-center justify-between mb-10 gap-4">
+              <h2 className="text-fluid-h2 font-extrabold text-white">Featured Projects</h2>
               <a
                 href="/projects"
-                className="text-sm font-bold text-orange-500 hover:text-orange-400 transition-colors uppercase tracking-wider"
+                className="btn-touch text-sm font-bold text-orange-500 hover:text-orange-400 transition-colors uppercase tracking-wider"
               >
                 View all
               </a>
             </div>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {projects.map((proj) => (
                 <article
                   key={proj.title}
-                  className="project-card reveal group relative p-6 rounded-lg border border-white/10 bg-black/20 hover:border-white/20 transition-colors"
+                  className="project-card reveal group relative p-5 rounded-lg border border-white/10 bg-black/20 hover:border-white/20 transition-colors"
                 >
                   <img
                     src={proj.image}
                     alt={proj.title}
-                    className="w-full h-48 object-cover rounded-lg mb-4 shadow-lg"
+                    className="w-full h-44 md:h-48 object-cover rounded-lg mb-4 shadow-lg"
                     loading="lazy"
                   />
                   <h3 className="text-xl font-bold text-white mb-2">{proj.title}</h3>
@@ -185,14 +185,14 @@ export const Home = () => {
         </section>
 
         {/* Skills */}
-        <section className="border-t border-white/10 py-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-8">Skills</h2>
-            <div className="grid md:grid-cols-3 gap-4">
+        <section className="border-t border-white/10 section-pad">
+          <div className="page-pad max-w-3xl mx-auto">
+            <h2 className="text-fluid-h2 font-extrabold text-white mb-6">Skills</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {skills.map((skill) => (
                 <button
                   key={skill}
-                  className="px-4 py-3 rounded-md border border-white/10 bg-black/30 text-sm font-medium text-gray-300 hover:text-white hover:border-orange-500 hover:bg-orange-500/10 transition-colors"
+                  className="btn-touch px-4 py-3 rounded-md border border-white/10 bg-black/30 text-sm font-medium text-gray-300 hover:text-white hover:border-orange-500 hover:bg-orange-500/10 transition-colors"
                 >
                   {skill}
                 </button>
@@ -202,17 +202,17 @@ export const Home = () => {
         </section>
 
         {/* Contact CTA */}
-        <section className="py-24 px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">
+        <section className="section-pad text-center">
+          <div className="page-pad max-w-2xl mx-auto">
+            <h2 className="text-fluid-h2 font-extrabold text-white mb-6">
               Ready to build something great?
             </h2>
-            <p className="text-gray-300 mb-10">
+            <p className="text-fluid-body text-gray-300 mb-10">
               Let's talk about your next project.
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
+              className="btn-touch inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
             >
               Get in touch
               <svg

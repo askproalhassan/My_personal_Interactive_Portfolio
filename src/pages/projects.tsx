@@ -3,7 +3,7 @@
 // project cards with fade-in + hover zoom. Built per project spec.
 
 import React from 'react'
-import { container, section, heading, subheading, hairline } from '@/components/ui'
+import { hairline } from '@/components/ui'
 import { useReveal } from '@/components/useReveal'
 import { projects, projectFilters, projectSections, type Project } from '@/data/projects'
 
@@ -35,35 +35,36 @@ export const Projects: React.FC<ProjectsProps> = ({ id }) => {
     projects.filter((p) => p.section === id && (activeFilter === 'all' || activeFilter === id))
 
   return (
-    <section id={id ?? 'projects'} className={`${section} ${container} relative z-10`}>
-      {/* Header */}
-      <div className="reveal reveal-delay-100 mb-16">
-        <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-orange-500">
-          Selected Work
-        </span>
-        <h1 className={heading('text-orange-500 mb-6')}>Projects &amp; Case Studies</h1>
-        <p className={`${subheading()} max-w-xl`}>
-          A selection of work spanning AI full-stack development, UI/UX design,
-          front-end systems, and AI video making.
-        </p>
-      </div>
+    <section id={id ?? 'projects'} className="relative z-10 section-pad">
+      <div className="page-pad max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="reveal reveal-delay-100 mb-10">
+          <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-orange-500">
+            Selected Work
+          </span>
+          <h1 className="text-fluid-h2 font-extrabold text-orange-500 mb-4">Projects &amp; Case Studies</h1>
+          <p className="text-fluid-body text-gray-300 leading-relaxed">
+            A selection of work spanning AI full-stack development, UI/UX design,
+            front-end systems, and AI video making.
+          </p>
+        </div>
 
-      {/* Pill filters */}
-      <div className="reveal reveal-delay-100 flex flex-wrap gap-2 mb-16">
-        {visibleFilters.map((filter) => (
-          <button
-            key={filter.id}
-            onClick={() => setActiveFilter(filter.id)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-              activeFilter === filter.id
-                ? 'bg-orange-600 text-white'
-                : 'bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20'
-            }`}
-          >
-            {filter.label}
-          </button>
-        ))}
-      </div>
+        {/* Pill filters */}
+        <div className="reveal reveal-delay-100 flex flex-wrap gap-2 mb-12">
+          {visibleFilters.map((filter) => (
+            <button
+              key={filter.id}
+              onClick={() => setActiveFilter(filter.id)}
+              className={`btn-touch px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                activeFilter === filter.id
+                  ? 'bg-orange-600 text-white'
+                  : 'bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20'
+              }`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
 
       {/* Empty state */}
       {!hasProjects && (
@@ -287,6 +288,7 @@ export const Projects: React.FC<ProjectsProps> = ({ id }) => {
       <div className={hairline} />
       <div className="mt-8 flex items-center gap-2 text-xs text-gray-500 reveal reveal-delay-400">
         <span>Coming next: case studies.</span>
+      </div>
       </div>
     </section>
   )

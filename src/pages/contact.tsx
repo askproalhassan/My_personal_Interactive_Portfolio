@@ -94,9 +94,10 @@ export const Contact: React.FC<ContactProps> = ({ id }) => {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-12">
-        {/* Left column: contact details */}
-        <div className="flex flex-col gap-8">
+      <div className="page-pad max-w-7xl mx-auto">
+        <div className="flex flex-col lg:flex-row gap-12">
+          {/* Left column: contact details */}
+          <div className="flex flex-col gap-8 lg:w-1/2">
           <div className="space-y-6">
             {emailConfigured && (
               <div className="reveal reveal-delay-100 p-6 rounded-lg border border-white/10 bg-black/20">
@@ -196,7 +197,7 @@ export const Contact: React.FC<ContactProps> = ({ id }) => {
         </div>
 
         {/* Right column: form */}
-        <div className="reveal reveal-delay-100">
+        <div className="reveal reveal-delay-100 lg:w-1/2">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
@@ -316,6 +317,7 @@ export const Contact: React.FC<ContactProps> = ({ id }) => {
             </button>
           </form>
         </div>
+      </div>
       </div>
 
       <div className={hairline} />

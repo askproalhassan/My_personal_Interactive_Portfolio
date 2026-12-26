@@ -3,7 +3,7 @@
 // backgrounds, capability rows, tools strip, process timeline, FAQ accordion.
 
 import React from 'react'
-import { container, section, heading, subheading } from '@/components/ui'
+import { heading, subheading } from '@/components/ui'
 import { Code2, Palette, MessageCircle, Code, Play, Link } from 'lucide-react'
 interface CapabilitiesProps {
   id?: string
@@ -130,14 +130,15 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ id }) => {
   const [openFaq, setOpenFaq] = React.useState<number | null>(null)
 
   return (
-    <section id={id ?? 'capabilities'} className={`${section} ${container} relative z-10`}>
-      {/* Hero */}
-      <div className="reveal reveal-delay-100 mb-20 border-t border-white/10 pt-12 lg:pt-20">
+    <section id={id ?? 'capabilities'} className="relative z-10 section-pad">
+      <div className="page-pad max-w-7xl mx-auto">
+        {/* Hero */}
+        <div className="reveal reveal-delay-100 mb-16 border-t border-white/10 pt-10 lg:pt-16">
         <span className="inline-block mb-4 text-xs font-bold uppercase tracking-widest text-orange-500">
           Capabilities
         </span>
-        <h1 className={heading('text-orange-500 mb-6')}>What MOALTech Builds</h1>
-        <p className={`${subheading()} max-w-2xl mb-10`}>
+        <h1 className="text-fluid-h2 font-extrabold text-orange-500 mb-4">What MOALTech Builds</h1>
+        <p className="text-fluid-body text-gray-300 leading-relaxed">
           I’m Mohammed Alhassan, founder of MOALTech. I build responsive web
           applications and design systems that feel effortless to use — from
           front-end interfaces to AI full-stack platforms and cinematic web
@@ -146,13 +147,13 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ id }) => {
         <div className="flex flex-col sm:flex-row gap-3">
           <a
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white"
+            className="btn-touch inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white"
           >
             Start a Project
           </a>
           <a
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-bold text-white transition-colors hover:text-orange-400 hover:border-orange-500"
+            className="btn-touch inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-bold text-white transition-colors hover:text-orange-400 hover:border-orange-500"
           >
             View Projects
           </a>
@@ -384,6 +385,7 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ id }) => {
         >
           Start a Project
         </a>
+      </div>
       </div>
     </section>
   )
