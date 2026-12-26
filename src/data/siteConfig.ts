@@ -32,17 +32,17 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   brand: 'MOALTech',
   founder: 'Mohammed Alhassan',
-  tagline: 'Sharp. Technical. Editorial.',
+  tagline: 'Web Developer',
   description:
-    'Front-end Development, UI/UX Design, Prompt Engineering, AI Full-Stack Web Development, AI Video Making',
-  email: '[YOUR_EMAIL]',
-  phone: '[YOUR_PHONE]',
-  location: '[YOUR_LOCATION]',
+    'I build responsive web apps with a focus on clean design and effortless user experiences.',
+  email: 'askproalhassan@gmail.com',
+  phone: '0531448907',
+  location: 'Offinso Abousu',
   socials: {
-    github: '[YOUR_GITHUB_URL]',
-    linkedin: '[YOUR_LINKEDIN_URL]',
-    x: '[YOUR_X_URL]',
-    youtube: '[YOUR_YOUTUBE_URL]',
+    github: 'https://github.com/askproalhassan',
+    linkedin: 'https://www.linkedin.com/in/mohammed-alhassan-a0794a3b6',
+    x: 'https://x.com/Mohammed053144',
+    youtube: 'https://www.youtube.com/@MohammedAlhassan-h8n',
   },
   video: {
     source: '/assets/hero-source.mp4',

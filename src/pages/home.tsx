@@ -1,37 +1,240 @@
 // src/pages/home.tsx
-// Home page — hero content layered directly over the video background.
-// Follows CLAUDE.md: video ends exactly at footer bottom, no blank space.
+// Home page — hero content layered over a scroll-scrubbed JPG frame sequence.
+// Plus Jakarta Sans typography, orange-red accents, narrow side margins,
+// light dark overlay, no blur/glass panels.
 
-import { VideoBackground } from '@/components/VideoBackground'
-import { container, section, heading, subheading, hairline } from '@/components/ui'
-import { Mail } from 'lucide-react'
-import { siteConfig } from '@/data/siteConfig'
+import { FrameSequence } from '@/components/FrameSequence'
+import { Navbar } from '@/components/Navbar'
+import { Footer } from '@/components/layout'
+
+const statItems = [
+  { num: '#01', label: 'Front-end Development' },
+  { num: '#02', label: 'UI/UX Design' },
+  { num: '#03', label: 'AI Full-Stack' },
+  { num: '#04', label: 'AI Video Making' },
+]
+
+const projects = [
+  {
+    title: 'Travel Booking',
+    desc: 'A travel and tour website where visitors can explore destinations and book trips online.',
+    image: '/assets/projects/travel.png',
+    link: 'https://askproalhassan.github.io/Travel/',
+  },
+  {
+    title: 'Portfolio Site',
+    desc: 'A personal portfolio presenting background and skills in a clean, easy-to-navigate layout.',
+    image: '/assets/projects/portfolio.png',
+    link: 'https://askproalhassan.github.io/Portfolio/',
+  },
+  {
+    title: 'Voting System',
+    desc: 'A web-based voting system to cast votes online and view results through a responsive interface.',
+    image: '/assets/projects/voting.png',
+    link: '#',
+  },
+]
+
+const skills = [
+  'Front-end Development',
+  'UI/UX Design',
+  'Prompt Engineering',
+  'AI Full-Stack Web Development',
+  'AI Video Making',
+]
 
 export const Home = () => {
   return (
-    <>
-      <VideoBackground className="pointer-events-none" />
+    <div className="relative min-h-screen flex flex-col">
+      {/* Frame sequence background */}
+      <FrameSequence className="pointer-events-none" />
 
-      <main className="relative z-10 min-h-screen pointer-events-auto">
-        <section id="hero" className={`${section} ${container} min-h-[120vh]`}>
-          <div className="relative z-10 h-full flex items-center justify-center pointer-events-auto">
-            <div className="max-w-3xl mx-auto text-center">
-              <h1 className={heading('text-amber-400 mb-6')}>
-                {siteConfig.tagline}
-              </h1>
-              <p className={subheading()}>{siteConfig.description}</p>
-              <div className={hairline} />
-              <a
-                href="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-md border border-white/10 px-6 py-3 text-sm font-medium transition-colors hover:text-amber-400 hover:bg-white/5"
-                title="Contact me"
+      {/* Light dark overlay so text stays readable */}
+      <div className="fixed inset-0 z-10 bg-black/20 pointer-events-none" />
+
+      <Navbar />
+
+      <main className="relative z-20 flex-grow">
+        {/* Hero */}
+        <section className="relative min-h-screen flex flex-col lg:flex-row items-center justify-between px-4 sm:px-6 lg:px-8 pt-20">
+          <div className="lg:w-1/2 mb-12 lg:mb-0 pr-8">
+            <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-orange-500">
+              Hey, I'm
+            </span>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-tight mb-6">
+              Mohammed Alhassan
+            </h1>
+            <p className="text-lg md:text-xl text-gray-300 max-w-lg leading-relaxed mb-8">
+              Web Developer
+            </p>
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
+            >
+              Get in touch
+              <svg
+                className="group-hover:translate-x-1 transition-transform w-4 h-4"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                <Mail size={16} /> Get in touch
-              </a>
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div className="lg:w-1/2 flex flex-col items-end text-right">
+            <div className="mb-6">
+              <span className="inline-block mb-2 text-xs font-bold uppercase tracking-widest text-orange-500">
+                Philosophy
+              </span>
+              <p className="text-2xl md:text-3xl font-bold text-white leading-tight">
+                Great websites should feel effortless.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              {statItems.map((item) => (
+                <div key={item.num} className="border border-white/10 px-4 py-3 rounded-md text-left">
+                  <span className="block text-sm font-bold text-orange-500">{item.num}</span>
+                  <span className="block text-xs text-gray-400">{item.label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* About */}
+        <section className="border-t border-white/10 py-20 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-8">About</h2>
+            <p className="text-gray-300 leading-relaxed mb-6">
+              I'm Mohammed Alhassan, founder of MOALTech. I work across front-end
+              development, UI/UX design, prompt engineering, AI full-stack web
+              development, and AI video making — crafting digital experiences that
+              feel effortless.
+            </p>
+            <p className="text-gray-300 leading-relaxed">
+              Every project starts with clean design and ends with code that just works.
+            </p>
+          </div>
+        </section>
+
+        {/* Featured Projects */}
+        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white/5">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center justify-between mb-12">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-white">Featured Projects</h2>
+              <a
+                href="/projects"
+                className="text-sm font-bold text-orange-500 hover:text-orange-400 transition-colors uppercase tracking-wider"
+              >
+                View all
+              </a>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {projects.map((proj) => (
+                <article
+                  key={proj.title}
+                  className="project-card reveal group relative p-6 rounded-lg border border-white/10 bg-black/20 hover:border-white/20 transition-colors"
+                >
+                  <img
+                    src={proj.image}
+                    alt={proj.title}
+                    className="w-full h-48 object-cover rounded-lg mb-4 shadow-lg"
+                    loading="lazy"
+                  />
+                  <h3 className="text-xl font-bold text-white mb-2">{proj.title}</h3>
+                  <p className="text-sm text-gray-400 mb-4 line-clamp-2">{proj.desc}</p>
+                  {proj.link !== '#' ? (
+                    <a
+                      href={proj.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-bold text-orange-500 hover:text-orange-400 transition-colors"
+                    >
+                      View project
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-xs text-gray-500">
+                      Not yet deployed
+                    </span>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section className="border-t border-white/10 py-20 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-8">Skills</h2>
+            <div className="grid md:grid-cols-3 gap-4">
+              {skills.map((skill) => (
+                <button
+                  key={skill}
+                  className="px-4 py-3 rounded-md border border-white/10 bg-black/30 text-sm font-medium text-gray-300 hover:text-white hover:border-orange-500 hover:bg-orange-500/10 transition-colors"
+                >
+                  {skill}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact CTA */}
+        <section className="py-24 px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-2xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">
+              Ready to build something great?
+            </h2>
+            <p className="text-gray-300 mb-10">
+              Let's talk about your next project.
+            </p>
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-black transition-colors hover:bg-orange-600 hover:text-white group"
+            >
+              Get in touch
+              <svg
+                className="group-hover:translate-x-1 transition-transform w-5 h-5"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </section>
       </main>
-    </>
+
+      <Footer />
+    </div>
   )
 }

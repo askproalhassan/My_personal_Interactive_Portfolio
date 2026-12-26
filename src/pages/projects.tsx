@@ -1,76 +1,293 @@
 // src/pages/projects.tsx
-// Projects page — dark canvas with warm amber accents.
-// Matches Home page style: direct-on-background, no heavy glassmorphism.
-// All project details are placeholders — fill in siteConfig.ts or edit here.
+// Projects page — dark canvas with orange-red accents, pill filters,
+// project cards with fade-in + hover zoom. Built per project spec.
 
+import React from 'react'
 import { container, section, heading, subheading, hairline } from '@/components/ui'
+import { useReveal } from '@/components/useReveal'
+import { projects, projectFilters, projectSections, type Project } from '@/data/projects'
 
-// EDIT: replace these placeholder entries with your real projects.
-// Each item: name, one-line description, tools, link (can be '[YOUR_PROJECT_LINK]').
-const projects = [
-  {
-    name: '[YOUR_PROJECT_NAME]',
-    description: '[One-line project description]',
-    tools: '[Tools used]',
-    link: '[YOUR_PROJECT_LINK]',
-  },
-  {
-    name: '[YOUR_PROJECT_NAME]',
-    description: '[One-line project description]',
-    tools: '[Tools used]',
-    link: '[YOUR_PROJECT_LINK]',
-  },
-  {
-    name: '[YOUR_PROJECT_NAME]',
-    description: '[One-line project description]',
-    tools: '[Tools used]',
-    link: '[YOUR_PROJECT_LINK]',
-  },
-]
+interface ProjectsProps {
+  id?: string
+}
 
-const linkConfigured = (url: string) => !url.startsWith('[YOUR_') && !url.endsWith(']')
+export const Projects: React.FC<ProjectsProps> = ({ id }) => {
+  const [activeFilter, setActiveFilter] = React.useState<string>('all')
+  useReveal([activeFilter])
 
-export const Projects = () => {
+  // AI Video section and filter hide automatically when no AI Video projects exist
+  const hasAiVideoProjects = projects.some((p) => p.section === 'ai-video')
+  const visibleFilters = hasAiVideoProjects
+    ? projectFilters
+    : projectFilters.filter((f) => f.id !== 'ai-video')
+
+  const filteredProjects =
+    activeFilter === 'all'
+      ? projects
+      : projects.filter((p) => p.section === activeFilter)
+
+  const hasProjects = filteredProjects.length > 0
+
+  const getSection = (id: Project['section']) =>
+    projectSections.find((s) => s.id === id)?.title
+
+  const sectionProjects = (id: Project['section']) =>
+    projects.filter((p) => p.section === id && (activeFilter === 'all' || activeFilter === id))
+
   return (
-    <div className={`${section} ${container}`}>
-      <h2 className={heading('text-amber-400 mb-6')}>Projects</h2>
-      <p className={`${subheading()} mb-8`}>
-        Select project work will appear here. Add your projects in src/pages/projects.tsx.
-      </p>
+    <section id={id ?? 'projects'} className={`${section} ${container} relative z-10`}>
+      {/* Header */}
+      <div className="reveal reveal-delay-100 mb-16">
+        <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-orange-500">
+          Selected Work
+        </span>
+        <h1 className={heading('text-orange-500 mb-6')}>Projects &amp; Case Studies</h1>
+        <p className={`${subheading()} max-w-xl`}>
+          A selection of work spanning AI full-stack development, UI/UX design,
+          front-end systems, and AI video making.
+        </p>
+      </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project, i) => (
-          <article
-            key={i}
-            className="relative p-6 rounded-md border border-white/10 bg-white/5 hover:border-white/20 transition-colors"
+      {/* Pill filters */}
+      <div className="reveal reveal-delay-100 flex flex-wrap gap-2 mb-16">
+        {visibleFilters.map((filter) => (
+          <button
+            key={filter.id}
+            onClick={() => setActiveFilter(filter.id)}
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              activeFilter === filter.id
+                ? 'bg-orange-600 text-white'
+                : 'bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20'
+            }`}
           >
-            <div className="absolute inset-0 rounded-md border border-white/5 pointer-events-none" />
-            <h3 className="text-lg font-bold text-white mb-2">{project.name}</h3>
-            <p className="text-sm text-gray-300 mb-4 line-clamp-2">{project.description}</p>
-            <p className="text-xs text-amber-400 mb-4">{project.tools}</p>
-            {linkConfigured(project.link) ? (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-white hover:text-amber-400 transition-colors"
-              >
-                View project <span aria-hidden="true">→</span>
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-                Add project link in src/pages/projects.tsx
-              </span>
-            )}
-          </article>
+            {filter.label}
+          </button>
         ))}
       </div>
 
-      <div className={hairline} />
+      {/* Empty state */}
+      {!hasProjects && (
+        <div className="reveal reveal-delay-100 py-20 text-center">
+          <p className="text-gray-400">No projects in this category yet.</p>
+        </div>
+      )}
 
-      <div className="mt-8 flex items-center gap-2 text-xs text-gray-500">
+      {/* AI Full-Stack Web Development */}
+      {sectionProjects('ai-full-stack').length > 0 && (
+        <div className="reveal reveal-delay-100 mb-16">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-8">
+            {getSection('ai-full-stack')}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {sectionProjects('ai-full-stack').map((proj) => (
+              <article
+                id={proj.id}
+                key={proj.id}
+                className="project-card reveal relative p-6 rounded-lg border border-white/10 bg-black/20 hover:border-white/20 transition-colors flex flex-col"
+              >
+                {proj.image && (
+                  <img
+                    src={proj.image}
+                    alt={proj.name}
+                    className="w-full h-48 object-cover rounded-lg mb-4 shadow-lg"
+                    loading="lazy"
+                  />
+                )}
+                <h3 className="text-lg font-bold text-white mb-2">{proj.name}</h3>
+                <p className="text-sm text-gray-400 mb-4 line-clamp-3">
+                  {proj.description}
+                </p>
+                <div className="mb-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    Problem
+                  </p>
+                  <p className="text-sm text-gray-300 mb-3 line-clamp-2">
+                    {proj.problem}
+                  </p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    Solution
+                  </p>
+                  <p className="text-sm text-gray-300 line-clamp-2">{proj.solution}</p>
+                </div>
+                <div className="flex-wrap gap-2 mb-4">
+                  {proj.tech.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium border border-white/10 bg-white/5 text-amber-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-auto flex gap-3">
+                  {proj.liveLink && (
+                    <a
+                      href={proj.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-md bg-white text-black text-sm font-medium hover:bg-orange-600 hover:text-white transition-colors"
+                    >
+                      Live
+                    </a>
+                  )}
+                  {proj.repoLink && (
+                    <a
+                      href={proj.repoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-md border border-white/10 text-sm font-medium text-gray-300 hover:text-white hover:border-white/20 transition-colors"
+                    >
+                      Repo
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* UI/UX Design & Front-end Systems */}
+      {sectionProjects('ui-ux-frontend').length > 0 && (
+        <div className="reveal reveal-delay-100 mb-16">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-8">
+            {getSection('ui-ux-frontend')}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {sectionProjects('ui-ux-frontend').map((proj) => (
+              <article
+                id={proj.id}
+                key={proj.id}
+                className="project-card reveal relative p-6 rounded-lg border border-white/10 bg-black/20 hover:border-white/20 transition-colors flex flex-col"
+              >
+                {proj.image && (
+                  <img
+                    src={proj.image}
+                    alt={proj.name}
+                    className="w-full h-48 object-cover rounded-lg mb-4 shadow-lg"
+                    loading="lazy"
+                  />
+                )}
+                <h3 className="text-lg font-bold text-white mb-2">{proj.name}</h3>
+                <p className="text-sm text-gray-400 mb-4 line-clamp-3">
+                  {proj.description}
+                </p>
+                <div className="mb-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    Problem
+                  </p>
+                  <p className="text-sm text-gray-300 mb-3 line-clamp-2">
+                    {proj.problem}
+                  </p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    Solution
+                  </p>
+                  <p className="text-sm text-gray-300 line-clamp-2">{proj.solution}</p>
+                </div>
+                <div className="flex-wrap gap-2 mb-4">
+                  {proj.tech.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium border border-white/10 bg-white/5 text-amber-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-auto flex gap-3">
+                  {proj.liveLink && (
+                    <a
+                      href={proj.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-md bg-white text-black text-sm font-medium hover:bg-orange-600 hover:text-white transition-colors"
+                    >
+                      Live
+                    </a>
+                  )}
+                  {proj.repoLink && (
+                    <a
+                      href={proj.repoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-md border border-white/10 text-sm font-medium text-gray-300 hover:text-white hover:border-white/20 transition-colors"
+                    >
+                      Repo
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* AI Video Making & Prompt Engineering — hidden when empty */}
+      {hasAiVideoProjects && sectionProjects('ai-video').length > 0 && (
+        <div className="reveal reveal-delay-100 mb-16">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-8">
+            {getSection('ai-video')}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {sectionProjects('ai-video').map((proj) => (
+              <article
+                key={proj.id}
+                className="project-card reveal relative p-6 rounded-lg border border-white/10 bg-black/20 hover:border-white/20 transition-colors flex flex-col"
+              >
+                {proj.image && (
+                  <img
+                    src={proj.image}
+                    alt={proj.name}
+                    className="w-full h-48 object-cover rounded-lg mb-4 shadow-lg"
+                    loading="lazy"
+                  />
+                )}
+                <h3 className="text-lg font-bold text-white mb-2">{proj.name}</h3>
+                <p className="text-sm text-gray-400 mb-4 line-clamp-3">
+                  {proj.description}
+                </p>
+                <div className="flex-wrap gap-2 mb-4">
+                  {proj.tech.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium border border-white/10 bg-white/5 text-amber-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-auto flex gap-3">
+                  {proj.liveLink && (
+                    <a
+                      href={proj.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-md bg-white text-black text-sm font-medium hover:bg-orange-600 hover:text-white transition-colors"
+                    >
+                      Live
+                    </a>
+                  )}
+                  {proj.repoLink && (
+                    <a
+                      href={proj.repoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-md border border-white/10 text-sm font-medium text-gray-300 hover:text-white hover:border-white/20 transition-colors"
+                    >
+                      Repo
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className={hairline} />
+      <div className="mt-8 flex items-center gap-2 text-xs text-gray-500 reveal reveal-delay-400">
         <span>Coming next: case studies.</span>
       </div>
-    </div>
+    </section>
   )
 }
