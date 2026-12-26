@@ -52,7 +52,7 @@ export const Navbar = () => {
     }
   }
 
-  // Auto-play loop: expand (1.6s CSS) → hold 3s → collapse (1.6s CSS) → rest 2.8s = 9.0s
+  // Auto-play loop: expand (2.5s CSS) → hold 3s → collapse (2.5s CSS) → rest 2.8s = 10.8s
   // Resumes after hover/focus. Cleared on unmount so no stacking across page changes.
   const startCycle = () => {
     clearTimer()
@@ -64,8 +64,8 @@ export const Navbar = () => {
       timerRef.current = setTimeout(() => {
         if (frozen || reducedMotion.current) return
         startCycle()
-      }, 4400) // 1.6s CSS collapse + 2.8s rest
-    }, 4600) // 1.6s CSS expand + 3s hold
+      }, 5300) // 2.5s CSS collapse + 2.8s rest
+    }, 5500) // 2.5s CSS expand + 3s hold
   }
 
   useEffect(() => {
